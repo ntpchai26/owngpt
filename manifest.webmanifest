@@ -1,0 +1,20 @@
+{
+  "name": "VAMICA GPT — Your Own Tiny GPT",
+  "short_name": "VAMICA GPT",
+  "description": "Train and chat with a tiny GPT-style model initialized from scratch.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#11131b",
+  "theme_color": "#11131b",
+  "icons": [
+    {
+      "src": "./assets/vamica-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

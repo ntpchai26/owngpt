@@ -1,0 +1,34 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Train VAMICA GPT",
+			"type": "process",
+			"command": "${workspaceFolder}/.venv/bin/python",
+			"args": [
+				"train.py"
+			],
+			"windows": {
+				"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Run VAMICA GPT",
+			"type": "process",
+			"command": "${workspaceFolder}/.venv/bin/python",
+			"args": [
+				"server.py",
+				"--host",
+				"0.0.0.0",
+				"--port",
+				"8000"
+			],
+			"windows": {
+				"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

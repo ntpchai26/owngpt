@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131b">
+    <meta
+      name="description"
+      content="Train and chat with a tiny GPT-style language model initialized from scratch."
+    >
+    <title>VAMICA GPT — Your own tiny GPT</title>
+    <link rel="icon" href="./assets/vamica-icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Model information">
+        <a class="brand" href="./" aria-label="VAMICA GPT home">
+          <img src="./assets/vamica-icon.svg" alt="" width="42" height="42">
+          <span>VAMICA<span class="brand__accent"> GPT</span></span>
+        </a>
+
+        <div class="sidebar__intro">
+          <p class="eyebrow">YOUR MODEL. YOUR DATA.</p>
+          <h1>A GPT that<br>starts from zero.</h1>
+          <p>Train a small language model from randomly initialized weights, then chat with the model you created.</p>
+        </div>
+
+        <section class="roadmap" aria-labelledby="model-title">
+          <div class="section-heading">
+            <h2 id="model-title">Your model</h2>
+            <span class="roadmap__count">LOCAL</span>
+          </div>
+          <ol class="roadmap__list">
+            <li class="roadmap__item roadmap__item--active">
+              <span class="roadmap__number">01</span>
+              <span><strong>Decoder-only GPT</strong><small>Transformer architecture</small></span>
+            </li>
+            <li class="roadmap__item">
+              <span class="roadmap__number">02</span>
+              <span><strong>Character tokenizer</strong><small>Built from your text</small></span>
+            </li>
+            <li class="roadmap__item">
+              <span class="roadmap__number">03</span>
+              <span><strong id="model-summary">Checking model…</strong><small id="model-details">Local Python inference</small></span>
+            </li>
+          </ol>
+        </section>
+
+        <div class="sidebar__note">
+          <span class="sidebar__note-icon" aria-hidden="true">i</span>
+          <p>This is a tiny experiment, not ChatGPT. It starts with random weights and learns only from its training text.</p>
+        </div>
+
+        <footer class="sidebar__footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>No hosted AI API or pretrained model</span>
+        </footer>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <a class="brand brand--mobile" href="./" aria-label="VAMICA GPT home">
+            <img src="./assets/vamica-icon.svg" alt="" width="36" height="36">
+            <span>VAMICA<span class="brand__accent"> GPT</span></span>
+          </a>
+          <div class="topbar__status" aria-live="polite">
+            <span class="status-dot" id="model-indicator" aria-hidden="true"></span>
+            <span id="model-status">Checking model…</span>
+          </div>
+          <div class="topbar__actions">
+            <button class="button button--quiet" id="install-button" type="button" hidden>Install app</button>
+            <button class="button button--new" id="new-chat-button" type="button" aria-label="Start a new chat">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>
+              <span>New chat</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="conversation" aria-label="Conversation with VAMICA GPT">
+          <div class="conversation__scroll" id="conversation-scroll">
+            <div class="welcome" id="welcome-panel">
+              <div class="welcome__spark" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M24 4.5 28.7 19l14.8 5-14.8 5L24 43.5 19.3 29 4.5 24l14.8-5L24 4.5Z"></path><path d="m38 4 1.8 5.2L45 11l-5.2 1.8L38 18l-1.8-5.2L31 11l5.2-1.8L38 4Z"></path></svg>
+              </div>
+              <p class="eyebrow">A LANGUAGE MODEL YOU TRAIN</p>
+              <h2>Meet your own<br class="desktop-break"> tiny GPT.</h2>
+              <p class="welcome__description">Train the model from scratch with text you choose. Then ask it a question and see what it has learned.</p>
+            </div>
+            <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <div class="prompt-area" id="prompt-area">
+              <p class="prompt-area__label">TRY AFTER TRAINING</p>
+              <div class="prompt-list">
+                <button class="prompt-chip" type="button" data-prompt="What is a GPT?">What is a GPT?</button>
+                <button class="prompt-chip" type="button" data-prompt="How does a transformer learn?">How does a transformer learn?</button>
+                <button class="prompt-chip" type="button" data-prompt="What did you learn from the training text?">What did you learn from the training text?</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-area">
+            <form class="composer" id="chat-form">
+              <label class="sr-only" for="message-input">Your message</label>
+              <input
+                id="message-input"
+                name="message"
+                type="text"
+                maxlength="500"
+                autocomplete="off"
+                placeholder="Ask your trained model..."
+                required
+              >
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+              </button>
+            </form>
+            <div class="composer-meta">
+              <p id="storage-status" role="status" aria-live="polite">Train the model with python train.py to begin.</p>
+              <p>Tiny experimental model · Replies may be inaccurate</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+User: What is GPT?
+Assistant: GPT means Generative Pre-trained Transformer. A GPT reads a sequence and learns to predict the next character or token from the text before it. This small VAMICA model is trained from random weights, so it has no pretrained knowledge.
+
+User: How does a GPT learn?
+Assistant: During training, the model sees a piece of text and tries to predict the next character at every position. A loss score measures its mistakes. Backpropagation and gradient descent adjust the model weights to reduce that score over many examples.
+
+User: What does transformer mean?
+Assistant: A transformer is a neural network architecture. Its attention layers let each position use earlier context when predicting what comes next. A decoder-only transformer uses a causal mask so it cannot look at future characters.
+
+User: What is attention?
+Assistant: Attention calculates which earlier positions are useful for the current position. In this model, queries and keys create scores, a causal mask hides future positions, and the resulting weights combine value vectors.
+
+User: What is a token?
+Assistant: A token is a piece of text represented by an integer. This educational model uses one character per token. Larger language models often use subword tokenizers, which represent common words and word pieces more efficiently.
+
+User: What does training from scratch mean?
+Assistant: Training from scratch means the model starts with randomly initialized weights and learns patterns from a training dataset. It does not load a pretrained model. The sample dataset here is deliberately small, so the resulting model is only a learning experiment.
+
+User: What is a training dataset?
+Assistant: A training dataset is the text examples used to teach a model. The file data/training.txt contains original sample conversations. You can add your own text, but make sure you have permission to use it and do not include private information.
+
+User: What is a loss?
+Assistant: Loss is a number that estimates how poorly the model predicts the next character. Lower training loss means it fits the training text better. Validation loss gives a separate estimate on text it did not train on.
+
+User: What is an epoch?
+Assistant: An epoch is one pass through a complete training dataset. This project samples short random sequences, so its training loop counts update steps instead of complete epochs.
+
+User: Why is this model small?
+Assistant: A small model can train on an ordinary CPU and helps demonstrate the transformer architecture. It has far fewer parameters and less training data than a commercial GPT, so its responses can be repetitive, inaccurate, or nonsensical.
+
+User: What does the tokenizer do?
+Assistant: The character tokenizer maps each character to an integer ID and maps generated IDs back to characters. It learns its vocabulary from the training text and uses an unknown-character ID for characters it has not seen.
+
+User: What does a causal mask do?
+Assistant: The causal mask prevents a position from attending to characters that come later in the sequence. That makes training match generation, where the model only has the text written so far.
+
+User: What is an embedding?
+Assistant: An embedding is a learned vector for a token or position. The model combines character embeddings and position embeddings before passing them through transformer blocks.
+
+User: What is a transformer block?
+Assistant: A transformer block contains causal self-attention and a feed-forward network, with normalization and residual connections. This GPT stacks multiple blocks to process context.
+
+User: What is gradient descent?
+Assistant: Gradient descent updates model weights in a direction that reduces the loss. PyTorch calculates gradients through the operations, and the AdamW optimizer applies the updates.
+
+User: How do I add training text?
+Assistant: Edit data/training.txt and add more example conversations in the same User and Assistant format. Then run python train.py again. More varied, high-quality text is usually more useful than repeating the same lines.
+
+User: How do I train VAMICA GPT?
+Assistant: Install the requirements, then run python train.py from the project directory. Training starts from random weights and saves a checkpoint to models/vamica_gpt.pt. CPU training can be slow.
+
+User: How do I start the chat application?
+Assistant: First train the model with python train.py. Then start the web application with python server.py and open the local address it prints. The browser sends each message to your own model running in the Python server.
+
+User: Is this as capable as ChatGPT?
+Assistant: No. This is a tiny character-level model trained on a small sample dataset. It is for learning how GPT training and generation work, not for general-purpose answers. ChatGPT-scale systems require vastly more data, compute, engineering, and evaluation.
+
+User: Does this project use an AI API?
+Assistant: No. The model runs locally in the Python application. It does not call OpenAI or another hosted model API and does not need an API key.
+
+User: Can I use my own data?
+Assistant: Yes. Add text you are allowed to use to data/training.txt, or pass another file with python train.py --data path/to/your.txt. Keep private or sensitive data out of training files.
+
+User: What should I learn next?
+Assistant: Start by understanding the tokenizer, embeddings, causal self-attention, transformer blocks, loss, and training loop in model.py and train.py. Change one setting at a time and compare the training and validation loss.
