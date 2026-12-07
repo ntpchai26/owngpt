@@ -1,4 +1,4 @@
-const CACHE_NAME = "vamica-ai-static-v2";
+const CACHE_NAME = "vamica-ai-static-v3";
 const APP_ASSETS = [
   "./",
   "./index.html",

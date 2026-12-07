@@ -1,10 +1,5 @@
 const STORAGE_KEY = "vamica-gpt-conversation-v1";
 const MAX_MESSAGES = 100;
-const WELCOME_MESSAGE = {
-  role: "assistant",
-  content: "Welcome. I'm VAMICA GPT, a tiny language model trained from random initialization. Train the model with your text first, then ask me what it has learned.",
-  timestamp: new Date().toISOString(),
-};
 
 const elements = {
   form: document.querySelector("#chat-form"),
@@ -48,11 +43,11 @@ function loadMessages() {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === null) {
-      return [{ ...WELCOME_MESSAGE }];
+      return [];
     }
 
     const parsed = JSON.parse(saved);
-    if (!Array.isArray(parsed) || parsed.length === 0 || !parsed.every(isValidMessage)) {
+    if (!Array.isArray(parsed) || !parsed.every(isValidMessage)) {
       throw new Error("Saved conversation has an invalid format.");
     }
     return parsed.slice(-MAX_MESSAGES);
@@ -61,7 +56,7 @@ function loadMessages() {
       () => setStatus("The saved conversation could not be loaded. A new chat is open.", true),
       0,
     );
-    return [{ ...WELCOME_MESSAGE }];
+    return [];
   }
 }
 
@@ -119,7 +114,7 @@ function renderMessages() {
   messages.forEach((message) => fragment.append(createMessageElement(message)));
   elements.messages.replaceChildren(fragment);
 
-  const isFreshConversation = messages.length === 1;
+  const isFreshConversation = messages.length === 0;
   elements.welcomePanel.hidden = !isFreshConversation;
   elements.promptArea.hidden = !isFreshConversation;
   elements.conversationScroll.scrollTop = elements.conversationScroll.scrollHeight;
@@ -248,7 +243,7 @@ elements.newChatButton.addEventListener("click", () => {
   if (!window.confirm("Start a new chat? This replaces the conversation saved in this browser.")) {
     return;
   }
-  messages = [{ ...WELCOME_MESSAGE, timestamp: new Date().toISOString() }];
+  messages = [];
   renderMessages();
   saveMessages();
   elements.input.focus();
